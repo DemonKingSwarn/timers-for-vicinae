@@ -1,8 +1,8 @@
-import { Icon, MenuBarExtra, launchCommand, LaunchType, getPreferenceValues } from "@raycast/api";
+import { Icon, MenuBarExtra, launchCommand, LaunchType, getPreferenceValues } from "@vicinae/api";
 import { useEffect } from "react";
 import useTimers from "./hooks/useTimers";
 import { formatTime } from "./backend/formatUtils";
-import { Preferences, Timer } from "./backend/types";
+import { Timer, TimerPreferences } from "./backend/types";
 import { formatMenuBarIcon, formatMenuBarTitle } from "./backend/menuBarUtils";
 import useDefaultPresetVisibles from "./hooks/useDefaultPresetVisibles";
 import { shortCircuitMenuBar } from "./backend/utils";
@@ -23,7 +23,7 @@ export default function Command() {
   if (isLoading) {
     refreshTimers();
   }
-  const prefs = getPreferenceValues<Preferences>();
+  const prefs = getPreferenceValues<TimerPreferences>();
   if (shortCircuitMenuBar<Timer>(timers, prefs)) return null;
 
   return (

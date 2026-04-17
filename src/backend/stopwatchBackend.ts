@@ -1,4 +1,4 @@
-import { environment } from "@raycast/api";
+import { environment } from "@vicinae/api";
 import { execSync } from "child_process";
 import { randomUUID } from "crypto";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "fs";

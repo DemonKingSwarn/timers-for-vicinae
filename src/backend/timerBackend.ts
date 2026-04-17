@@ -1,12 +1,13 @@
-import { environment, getPreferenceValues } from "@raycast/api";
+import { environment, getPreferenceValues } from "@vicinae/api";
 import { exec } from "child_process";
 import { randomUUID } from "crypto";
 import { existsSync, readdirSync, readFileSync, unlinkSync, writeFileSync } from "fs";
 import { extname } from "path";
-import { CustomTimer, Preferences, RawTimer, Timer, TimerLaunchConfig } from "./types";
+import { CustomTimer, RawTimer, Timer, TimerLaunchConfig, TimerPreferences } from "./types";
 import { formatTime, secondsBetweenDates } from "./formatUtils";
 import { showHudOrToast, showInitialRingContinuouslyWarning } from "./utils";
 import { kill } from "process";
+import { buildPlaybackCommand, buildTextToSpeechCommand } from "./audio";
 
 const DATAPATH = environment.supportPath + "/customTimers.json";
 const DEFAULT_PRESET_VISIBLES_FILE = environment.supportPath + "/defaultPresetVisibles.json";
@@ -21,7 +22,7 @@ const silentFileDeletion = (fp: string) => {
 };
 
 const checkForOverlyLoudAlert = (launchedFromMenuBar = false) => {
-  const prefs = getPreferenceValues<Preferences>();
+  const prefs = getPreferenceValues<TimerPreferences>();
   if (parseFloat(prefs.volumeSetting) > 5.0) {
     const errorMsg = "Timer alert volume should not be louder than 5 (it can get quite loud!)";
     showHudOrToast({ msg: errorMsg, launchedFromMenuBar: launchedFromMenuBar, isErr: true });
@@ -43,7 +44,7 @@ async function startTimer({
   const fileName = environment.supportPath + "/" + new Date().toISOString() + "---" + timeInSeconds + ".timer";
   const masterName = fileName.replace(/:/g, "__");
 
-  const prefs = getPreferenceValues<Preferences>();
+  const prefs = getPreferenceValues<TimerPreferences>();
   if (prefs.ringContinuously) {
     const dismissFile = `${masterName}`.slice(0, ".timer".length * -1) + ".dismiss";
     writeFileSync(dismissFile, ".dismiss file for Timers");
@@ -83,18 +84,18 @@ function buildTimerCommand(
   timeInSeconds: number,
   selectedSound: string,
 ): string {
-  const prefs = getPreferenceValues<Preferences>();
-  const selectedSoundPath = `${
-    environment.assetsPath + "/" + (selectedSound === "default" ? prefs.selectedSound : selectedSound)
-  }`;
+  const prefs = getPreferenceValues<TimerPreferences>();
   const cmdParts = [`sleep ${timeInSeconds}`];
   cmdParts.push(
     `if [ -f "${masterName}" ]; then osascript -e 'display notification "Timer \\"${timerName}\\" complete" with title "Ding!"'`,
   );
   const alertSoundString =
     prefs.selectedSound === "speak_timer_name"
-      ? `say ${timerName}`
-      : `afplay "${selectedSoundPath}" --volume ${prefs.volumeSetting.replace(",", ".")}`;
+      ? buildTextToSpeechCommand(timerName)
+      : buildPlaybackCommand(
+          `${environment.assetsPath}/${selectedSound === "default" ? prefs.selectedSound : selectedSound}`,
+          prefs.volumeSetting,
+        );
   cmdParts.push(alertSoundString);
   if (prefs.ringContinuously) {
     const dismissFile = `${masterName}`.replace(".timer", ".dismiss");

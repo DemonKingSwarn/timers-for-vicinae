@@ -1,4 +1,4 @@
-import { Clipboard, getPreferenceValues } from "@raycast/api";
+import { Clipboard, getPreferenceValues } from "@vicinae/api";
 import { useState } from "react";
 import { formatTime } from "../backend/formatUtils";
 import {

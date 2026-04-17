@@ -1,8 +1,8 @@
-import { Action, ActionPanel, Form, getPreferenceValues, Toast, useNavigation } from "@raycast/api";
+import { Action, ActionPanel, Form, getPreferenceValues, Toast, useNavigation } from "@vicinae/api";
 import { useState } from "react";
 import { soundData } from "./backend/soundData";
 import { checkForOverlyLoudAlert, createCustomTimer, ensureCTFileExists, startTimer } from "./backend/timerBackend";
-import { CTInlineArgs, InputField, Preferences, RayFormEvent, Values } from "./backend/types";
+import { CTInlineArgs, InputField, RayFormEvent, TimerPreferences, Values } from "./backend/types";
 
 export default function CustomTimerView(props: { arguments: CTInlineArgs }) {
   const hasArgs = Object.values(props.arguments).some((x) => x !== "");
@@ -11,7 +11,7 @@ export default function CustomTimerView(props: { arguments: CTInlineArgs }) {
   const [secErr, setSecErr] = useState<string | undefined>();
   const { pop } = useNavigation();
 
-  const prefs: Preferences = getPreferenceValues();
+  const prefs: TimerPreferences = getPreferenceValues();
 
   if (hasArgs && prefs.customTimerFormBypass) {
     const [hours, minutes, seconds] = (["hours", "minutes", "seconds"] as const)

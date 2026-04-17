@@ -1,6 +1,6 @@
-import { getPreferenceValues } from "@raycast/api";
+import { getPreferenceValues } from "@vicinae/api";
 import { createCustomTimer, startTimer } from "../backend/timerBackend";
-import { Preferences, TimerLaunchConfig } from "../backend/types";
+import { TimerLaunchConfig, TimerPreferences } from "../backend/types";
 
 type StartTimerToolInput = {
   /**
@@ -37,7 +37,7 @@ export default async function (input: StartTimerToolInput) {
     skipRingContinuouslyWarning: true,
   });
   if (input.shouldBeSaved) {
-    const prefs: Preferences = getPreferenceValues();
+    const prefs: TimerPreferences = getPreferenceValues();
     createCustomTimer({
       name: input.name ?? "Untitled",
       timeInSeconds: timeInSeconds,

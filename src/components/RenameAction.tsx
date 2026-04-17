@@ -1,4 +1,4 @@
-import { Action, Icon, useNavigation } from "@raycast/api";
+import { Action, Icon, useNavigation } from "@vicinae/api";
 import { RenameView, RenameViewProps } from "./RenameView";
 
 interface RenameActionProps extends RenameViewProps {

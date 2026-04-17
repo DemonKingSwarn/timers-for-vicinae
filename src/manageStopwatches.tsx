@@ -1,4 +1,4 @@
-import { Action, ActionPanel, Color, Icon, List } from "@raycast/api";
+import { Action, ActionPanel, Color, Icon, List } from "@vicinae/api";
 import { useEffect } from "react";
 import useStopwatches from "./hooks/useStopwatches";
 import { formatTime, formatDateTime } from "./backend/formatUtils";

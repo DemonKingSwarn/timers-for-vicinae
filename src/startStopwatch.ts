@@ -1,4 +1,4 @@
-import { closeMainWindow } from "@raycast/api";
+import { closeMainWindow } from "@vicinae/api";
 import { startStopwatch } from "./backend/stopwatchBackend";
 import { SWInlineArgs } from "./backend/types";
 

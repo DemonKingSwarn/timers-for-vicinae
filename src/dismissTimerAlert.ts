@@ -1,4 +1,4 @@
-import { closeMainWindow, getPreferenceValues, showToast, Toast } from "@raycast/api";
+import { closeMainWindow, getPreferenceValues, showToast, Toast } from "@vicinae/api";
 import { getTimers, stopTimer } from "./backend/timerBackend";
 import { Timer } from "./backend/types";
 

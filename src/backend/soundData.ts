@@ -1,5 +1,5 @@
 import { SoundData } from "./types";
-import { Icon } from "@raycast/api";
+import { Icon } from "@vicinae/api";
 
 const soundData: SoundData[] = [
   {

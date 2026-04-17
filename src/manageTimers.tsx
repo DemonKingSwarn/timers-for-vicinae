@@ -1,4 +1,4 @@
-import { Action, ActionPanel, Icon, LaunchProps, List, Toast, popToRoot, showToast, useNavigation } from "@raycast/api";
+import { Action, ActionPanel, Icon, LaunchProps, List, Toast, popToRoot, showToast, useNavigation } from "@vicinae/api";
 import { useEffect } from "react";
 import useTimers from "./hooks/useTimers";
 import CustomTimerView from "./startCustomTimer";

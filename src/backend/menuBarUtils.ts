@@ -1,10 +1,10 @@
-import { Icon } from "@raycast/api";
+import { Icon } from "@vicinae/api";
 import { formatTime } from "./formatUtils";
-import { Preferences, Stopwatch, Timer } from "./types";
+import { Stopwatch, Timer, TimerPreferences } from "./types";
 
 const formatMenuBarTitle = <T extends Timer | Stopwatch>(
   state: T[] | undefined,
-  prefs: Preferences,
+  prefs: TimerPreferences,
 ): string | undefined => {
   if (state === undefined || state?.length === 0 || state.length == undefined) return undefined;
 
@@ -18,7 +18,7 @@ const formatMenuBarTitle = <T extends Timer | Stopwatch>(
   }
 };
 
-const formatMenuBarIcon = <T>(state: T[] | undefined, prefs: Preferences, icon: Icon): Icon | undefined => {
+const formatMenuBarIcon = <T>(state: T[] | undefined, prefs: TimerPreferences, icon: Icon): Icon | undefined => {
   switch (prefs.showMenuBarIconWhen) {
     case "always":
       return icon;

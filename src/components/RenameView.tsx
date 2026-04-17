@@ -1,4 +1,4 @@
-import { Action, ActionPanel, Form, Toast, useNavigation } from "@raycast/api";
+import { Action, ActionPanel, Form, Toast, useNavigation } from "@vicinae/api";
 import { renameStopwatch } from "../backend/stopwatchBackend";
 import { renameCustomTimer, renameTimer } from "../backend/timerBackend";
 import { showHudOrToast } from "../backend/utils";

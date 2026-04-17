@@ -1,8 +1,8 @@
-import { Icon, MenuBarExtra, getPreferenceValues } from "@raycast/api";
+import { Icon, MenuBarExtra, getPreferenceValues } from "@vicinae/api";
 import { useEffect } from "react";
 import useStopwatches from "./hooks/useStopwatches";
 import { formatTime } from "./backend/formatUtils";
-import { Preferences, Stopwatch } from "./backend/types";
+import { Stopwatch, TimerPreferences } from "./backend/types";
 import { formatMenuBarIcon, formatMenuBarTitle } from "./backend/menuBarUtils";
 import { shortCircuitMenuBar } from "./backend/utils";
 
@@ -19,7 +19,7 @@ export default function Command() {
   if (isLoading) {
     refreshSWes();
   }
-  const prefs = getPreferenceValues<Preferences>();
+  const prefs = getPreferenceValues<TimerPreferences>();
   if (shortCircuitMenuBar<Stopwatch>(stopwatches, prefs)) return null;
 
   const swTitleSuffix = (sw: Stopwatch) => {

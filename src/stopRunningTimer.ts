@@ -1,4 +1,4 @@
-import { closeMainWindow, showHUD, showToast, Toast } from "@raycast/api";
+import { closeMainWindow, showHUD, showToast, Toast } from "@vicinae/api";
 import { getTimers, stopTimer } from "./backend/timerBackend";
 
 export default async () => {

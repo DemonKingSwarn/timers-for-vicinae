@@ -1,29 +1,19 @@
-import { Action, ActionPanel, environment, getPreferenceValues, List } from "@raycast/api";
+import { Action, ActionPanel, environment, getPreferenceValues, List } from "@vicinae/api";
 import { exec } from "child_process";
-import { Preferences } from "./backend/types";
+import { TimerPreferences } from "./backend/types";
 import { soundData } from "./backend/soundData";
+import { buildPlaybackCommand, buildTextToSpeechCommand } from "./backend/audio";
 
 export default function Command() {
-  const prefs = getPreferenceValues<Preferences>();
+  const prefs = getPreferenceValues<TimerPreferences>();
 
   const playSound = (fileName: string) => {
-    let command;
     if (fileName === "speak_timer_name") {
-      command = `say "Untitled Timer"`;
+      exec(buildTextToSpeechCommand("Untitled Timer"));
     } else {
-      const selectedSoundPath = `${environment.assetsPath + "/" + fileName}`;
-      command = `afplay "${selectedSoundPath}" --volume ${prefs.volumeSetting.replace(",", ".")}`;
+      const selectedSoundPath = `${environment.assetsPath}/${fileName}`;
+      exec(buildPlaybackCommand(selectedSoundPath, prefs.volumeSetting));
     }
-    exec(command, (error, stderr) => {
-      if (error) {
-        console.log(`error: ${error.message}`);
-        return;
-      }
-      if (stderr) {
-        console.log(`stderr: ${stderr}`);
-        return;
-      }
-    });
   };
 
   return (

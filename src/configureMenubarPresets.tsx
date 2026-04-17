@@ -1,5 +1,5 @@
 import useTimers from "./hooks/useTimers";
-import { Action, ActionPanel, Color, Icon, List } from "@raycast/api";
+import { Action, ActionPanel, Color, Icon, List } from "@vicinae/api";
 import { useEffect } from "react";
 import useDefaultPresetVisibles from "./hooks/useDefaultPresetVisibles";
 import { formatTime } from "./backend/formatUtils";

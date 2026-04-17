@@ -1,4 +1,4 @@
-import { Icon } from "@raycast/api";
+import { Icon } from "@vicinae/api";
 
 export interface Timer {
   name: string;
@@ -45,7 +45,7 @@ export interface CustomTimer {
   showInMenuBar: boolean;
 }
 
-export interface Preferences {
+export interface TimerPreferences {
   showMenuBarIconWhen: "never" | "onlyWhenRunning" | "onlyWhenNotRunning" | "always";
   selectedSound: string;
   ringContinuously: boolean;

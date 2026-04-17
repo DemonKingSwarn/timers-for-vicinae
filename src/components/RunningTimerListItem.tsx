@@ -1,4 +1,4 @@
-import { Action, ActionPanel, Color, Icon, List } from "@raycast/api";
+import { Action, ActionPanel, Color, Icon, List } from "@vicinae/api";
 import { Timer } from "../backend/types";
 import { formatDateTime, formatTime } from "../backend/formatUtils";
 import useTimers from "../hooks/useTimers";

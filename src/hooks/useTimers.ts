@@ -13,7 +13,7 @@ import {
   unpauseTimer,
 } from "../backend/timerBackend";
 import { CTLaunchConfig, CustomTimer, Timer, TimerLaunchConfig } from "../backend/types";
-import { Alert, Icon, Toast, confirmAlert, showToast } from "@raycast/api";
+import { Alert, Icon, Toast, confirmAlert, showToast } from "@vicinae/api";
 
 export default function useTimers() {
   const [timers, setTimers] = useState<Timer[] | undefined>(undefined);
